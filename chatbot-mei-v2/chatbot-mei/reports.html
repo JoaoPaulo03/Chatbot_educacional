@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatórios - Chatbot Educacional de Metodologias Ágeis</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="container">
+        <div class="card">
+            <h1>Relatórios de Aprendizado</h1>
+            <p>Seu progresso atual:</p>
+
+            <div class="progress-bar-container">
+                <div id="progress-bar" class="progress-bar"></div>
+                <span id="progress-percentage" class="progress-percentage">0%</span>
+            </div>
+
+            <h2>Tópicos Estudados</h2>
+            <ul id="studied-topics">
+                <!-- Preenchido via JavaScript -->
+            </ul>
+
+            <button id="btn-resume-learning" class="btn-primary hidden" onclick="window.location.href='chatbot.html'">
+                Retomar último tópico: <span id="last-topic-name"></span>
+            </button>
+
+            <p><a href="chatbot.html">Voltar para o Chatbot</a></p>
+        </div>
+    </main>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Garante que a função e os dados estejam disponíveis antes de chamar
+            if (window.updateReportsScreen && window.lastTopic && window.chatbotData) {
+                window.updateReportsScreen();
+                const topic = window.chatbotData[window.lastTopic];
+                if (topic) {
+                    document.getElementById('last-topic-name').textContent = topic.title;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

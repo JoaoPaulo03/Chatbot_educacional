@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot - Metodologias Ágeis</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="chatbot-container">
+        <header class="chatbot-header">
+            <h2>Chatbot Ágil</h2>
+            <div class="actions">
+                <a href="reports.html" class="btn-secondary">Relatórios</a>
+                <a href="login.html" class="btn-secondary">Sair</a>
+            </div>
+        </header>
+
+        <div id="chat-messages" class="chat-messages">
+            <div class="message bot-message">
+                Olá! Sou seu Chatbot Educacional de Metodologias Ágeis. Por onde você gostaria de começar?
+            </div>
+        </div>
+
+        <div class="quick-choices">
+            <button onclick="processUserMessage('scrum')">Quero aprender Scrum</button>
+            <button onclick="processUserMessage('kanban')">Quero aprender Kanban</button>
+            <button onclick="processUserMessage('scrumban')">Quero aprender Scrumban</button>
+            <button onclick="processUserMessage('aplicacao-mei')">Como aplicar no MEI</button>
+        </div>
+
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder="Digite sua mensagem...">
+            <button id="send-button">Enviar</button>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.getElementById('send-button').addEventListener('click', function() {
+            const input = document.getElementById('user-input');
+            const message = input.value.trim();
+            if (message) {
+                // Adiciona a mensagem do usuário na tela
+                window.addUserMessage(message);
+                // Processa a mensagem e gera a resposta do bot
+                window.processUserMessage(message);
+                input.value = '';
+            }
+        });
+
+        document.getElementById('user-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('send-button').click();
+            }
+        });
+    </script>
+</body>
+</html>

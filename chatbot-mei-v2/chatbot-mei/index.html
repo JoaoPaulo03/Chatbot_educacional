@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Chatbot Educacional de Metodologias Ágeis</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Chatbot Ágil</div>
+            <ul>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="sobre.html">Sobre Nós</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="card">
+            <h1>Bem-vindo ao Chatbot Educacional</h1>
+            <p>Este chatbot foi desenvolvido para MEIs que desejam aprender e aplicar metodologias ágeis como Scrum, Kanban e Scrumban em seus negócios.</p>
+
+            <h2>Sobre o Projeto</h2>
+            <p>Aprenda de forma rápida e prática como otimizar seus processos e aumentar sua produtividade.</p>
+
+            <a href="login.html" class="btn-primary">Acessar Chatbot</a>
+        </div>
+    </main>
+
+    <div id="cookie-banner" class="cookie-banner hidden">
+        <p>Usamos cookies para melhorar sua experiência. Ao continuar, você aceita nossa <a href="politica.html">Política de Privacidade</a>.</p>
+        <button id="btn-accept-cookies">Aceitar</button>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Chatbot Ágil. Todos os direitos reservados.</p>
+        <p>Contato: contato@chatbotagil.com.br</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Apenas para garantir que o script de cookies seja executado
+        if (window.checkCookieConsent) {
+            document.addEventListener('DOMContentLoaded', window.checkCookieConsent);
+        }
+    </script>
+</body>
+</html>
